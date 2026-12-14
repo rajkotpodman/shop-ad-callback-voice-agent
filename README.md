@@ -55,10 +55,18 @@ shop-ad-callback-voice-agent/
 1. **Install core dependencies:**
    ```bash
    pip install -r requirements.txt
+   # Or install as a package with CLI entrypoints:
+   pip install -e .
    ```
    *(Optional)* For real local STT/TTS on CPU instead of mock/silent-WAV fallbacks:
    ```bash
    pip install -r requirements-voice.txt
+   ```
+
+2. **Run with Docker (off-device / cross-OS server):**
+   ```bash
+   docker build -t shop-ad-callback-voice-agent .
+   docker run --rm -p 8080:8080 --env-file .env.example shop-ad-callback-voice-agent
    ```
 
 2. **Run CLI Tools (no external APIs or real phone calls required):**
