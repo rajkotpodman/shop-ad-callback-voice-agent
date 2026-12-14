@@ -1,0 +1,4 @@
+# Optional CPU-friendly voice packages for Phase 3 (not required for fallback mode)
+faster-whisper>=1.0.0,<2.0.0
+pyttsx3>=2.90,<3.0.0
+gTTS>=2.5.0,<3.0.0

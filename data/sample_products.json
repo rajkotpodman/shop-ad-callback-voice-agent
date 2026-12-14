@@ -1,0 +1,103 @@
+{
+  "shop_profile": {
+    "shop_id": "shop-demo-001",
+    "shop_name": "Sunrise Home & Kitchen Studio",
+    "tagline": "Thoughtfully designed everyday essentials for modern homes.",
+    "owner_name": "Samira Patel (Demo Owner)",
+    "business_hours": "Mon-Sat, 9:00 AM - 7:00 PM",
+    "warranty_policy": "All products include a 1-year standard manufacturer warranty.",
+    "delivery_policy": "Standard local delivery within 2-4 business days."
+  },
+  "products": [
+    {
+      "product_id": "prod-kettle-01",
+      "name": "AeroPour Precision Electric Kettle",
+      "category": "Kitchen Appliances",
+      "key_features": [
+        "1.0-liter brushed stainless steel body",
+        "Variable temperature control from 40C to 100C in 1-degree steps",
+        "Gooseneck spout for controlled pour-over brewing",
+        "60-minute keep-warm function with auto shut-off"
+      ],
+      "customer_benefits": [
+        "Brews tea and pour-over coffee at the exact recommended temperature without scorching",
+        "Reduces countertop clutter with a compact cordless base",
+        "Saves energy and adds peace of mind with automatic shut-off"
+      ],
+      "faqs": [
+        {
+          "question": "What material is the interior made of?",
+          "answer": "The interior tank and lid are made of food-grade 304 stainless steel with no plastic touching boiling water."
+        },
+        {
+          "question": "How fast does it boil water?",
+          "answer": "It heats a full 1.0-liter tank to boiling in approximately 3 to 4 minutes using its 1200W heating element."
+        },
+        {
+          "question": "Does it have a warranty?",
+          "answer": "Yes, it includes our 1-year standard manufacturer warranty."
+        }
+      ]
+    },
+    {
+      "product_id": "prod-purifier-02",
+      "name": "PureBreeze Compact Air Purifier",
+      "category": "Home Comfort",
+      "key_features": [
+        "3-stage filtration with True HEPA H13 filter and activated carbon layer",
+        "Whisper-quiet sleep mode at 22 dB",
+        "Covers rooms up to 320 square feet",
+        "Built-in air quality indicator ring"
+      ],
+      "customer_benefits": [
+        "Captures 99.97% of dust, pollen, pet dander, and cooking odors for cleaner indoor air",
+        "Runs quietly overnight without disturbing sleep",
+        "Gives instant visual feedback on room air quality"
+      ],
+      "faqs": [
+        {
+          "question": "How often does the filter need to be replaced?",
+          "answer": "Under normal daily use, the True HEPA H13 filter lasts 6 to 8 months before replacement."
+        },
+        {
+          "question": "Is it suitable for a bedroom?",
+          "answer": "Yes, sleep mode operates at 22 dB and dims the indicator light for undisturbed rest."
+        },
+        {
+          "question": "What room size does it support?",
+          "answer": "It is designed for rooms up to 320 square feet, such as bedrooms, nurseries, and home offices."
+        }
+      ]
+    },
+    {
+      "product_id": "prod-lamp-03",
+      "name": "LuminaDesk Adaptive Task Lamp",
+      "category": "Workspace Lighting",
+      "key_features": [
+        "5 stepless brightness levels and 3 color temperatures (warm, neutral, daylight)",
+        "Flicker-free high-CRI (95+) LED panel",
+        "Flexible dual-hinge aluminum arm",
+        "Integrated USB-A charging port on the base"
+      ],
+      "customer_benefits": [
+        "Reduces eye strain during long reading, study, or remote-work sessions",
+        "Adapts lighting from focused daylight work to relaxing warm evening light",
+        "Keeps a phone or small device charged right at your desk"
+      ],
+      "faqs": [
+        {
+          "question": "Does the lamp flicker on camera or during video calls?",
+          "answer": "No, it uses a flicker-free high-CRI LED driver suitable for video calls and long screen sessions."
+        },
+        {
+          "question": "What color temperatures are available?",
+          "answer": "You can switch between warm (3000K), neutral (4000K), and daylight (5500K) modes."
+        },
+        {
+          "question": "Is the bulb replaceable?",
+          "answer": "The integrated LED panel is rated for up to 30,000 hours of use and does not require bulb replacements."
+        }
+      ]
+    }
+  ]
+}
