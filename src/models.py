@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from pydantic import BaseModel, Field
+from typing import Any
+from pydantic import BaseModel, Field, model_validator
 
 
 class QueueLeadStatus(str, Enum):
@@ -31,13 +32,25 @@ class EscalationReason(str, Enum):
 class ShopProfile(BaseModel):
     """Core shop metadata and policies loaded from the knowledge base."""
 
-    shop_id: str = Field(..., min_length=1)
+    shop_id: str = Field(default="custom-shop-001", min_length=1)
     shop_name: str = Field(..., min_length=1)
-    tagline: str = Field(..., min_length=1)
-    owner_name: str = Field(..., min_length=1)
-    business_hours: str = Field(..., min_length=1)
-    warranty_policy: str = Field(..., min_length=1)
-    delivery_policy: str = Field(..., min_length=1)
+    tagline: str = Field(default="", min_length=0)
+    city: str | None = None
+    owner_name: str = Field(default="Shop Owner", min_length=1)
+    business_hours: str = Field(default="", min_length=0)
+    working_hours: str | None = None
+    warranty_policy: str = Field(default="Standard shop warranty applies.")
+    delivery_policy: str = Field(default="Contact shop for delivery options.")
+    supported_languages: list[str] = Field(default_factory=lambda: ["en"])
+    escalation_rules: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _sync_hours(self) -> "ShopProfile":
+        if not self.business_hours and self.working_hours:
+            self.business_hours = self.working_hours
+        elif not self.working_hours and self.business_hours:
+            self.working_hours = self.business_hours
+        return self
 
 
 class ProductFAQ(BaseModel):
@@ -53,6 +66,9 @@ class Product(BaseModel):
     product_id: str = Field(..., min_length=1)
     name: str = Field(..., min_length=1)
     category: str = Field(..., min_length=1)
+    price_inr: float | int | None = None
+    stock_status: str | None = None
+    warranty: str | None = None
     key_features: list[str] = Field(default_factory=list)
     customer_benefits: list[str] = Field(default_factory=list)
     faqs: list[ProductFAQ] = Field(default_factory=list)
@@ -63,6 +79,7 @@ class ShopKnowledgeBase(BaseModel):
 
     shop_profile: ShopProfile
     products: list[Product] = Field(default_factory=list)
+    escalation_rules: dict[str, Any] = Field(default_factory=dict)
 
 
 class CallbackLead(BaseModel):

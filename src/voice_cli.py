@@ -10,7 +10,11 @@ from dotenv import load_dotenv
 
 from src.agent_brain import CallbackAgentBrain
 from src.callback_logger import CallbackLogger
-from src.knowledge_loader import KnowledgeRepository, load_shop_knowledge
+from src.knowledge_loader import (
+    KnowledgeRepository,
+    load_shop_knowledge,
+    resolve_products_path,
+)
 from src.llm_provider import LLMProvider
 from src.queue_manager import CallbackQueueManager
 from src.stt_provider import STTProvider
@@ -33,7 +37,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    products_path = Path(os.getenv("SHOP_PRODUCTS_PATH", "data/sample_products.json"))
+    products_path = resolve_products_path()
     leads_path = Path(os.getenv("SHOP_LEADS_PATH", "data/sample_leads.csv"))
     queue_state_path = Path(os.getenv("QUEUE_STATE_PATH", "logs/queue_state.csv"))
     log_dir = Path(os.getenv("LOG_DIR", "logs"))

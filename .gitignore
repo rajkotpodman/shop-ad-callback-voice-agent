@@ -31,6 +31,9 @@ env/
 .env.local
 .env.*.local
 
+# Private local shop catalog (keep sample_products.json public)
+data/my_shop_products.json
+
 # Logs
 logs/
 *.log

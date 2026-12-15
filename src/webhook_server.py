@@ -15,7 +15,11 @@ from dotenv import load_dotenv
 from src.agent_brain import CallbackAgentBrain
 from src.callback_logger import CallbackLogger
 from src.escalation_handler import OwnerEscalationHandler
-from src.knowledge_loader import KnowledgeRepository, load_shop_knowledge
+from src.knowledge_loader import (
+    KnowledgeRepository,
+    load_shop_knowledge,
+    resolve_products_path,
+)
 from src.llm_provider import LLMProvider
 from src.models import CallbackLead, InboundAdLeadRequest
 from src.queue_manager import CallbackQueueManager
@@ -199,7 +203,7 @@ def main() -> None:
         host=host,
         port=port,
         context=build_default_context(
-            products_path=os.getenv("SHOP_PRODUCTS_PATH", "data/sample_products.json"),
+            products_path=resolve_products_path(),
             leads_path=os.getenv("SHOP_LEADS_PATH", "data/sample_leads.csv"),
             queue_state_path=os.getenv("QUEUE_STATE_PATH", "logs/queue_state.csv"),
             log_dir=os.getenv("LOG_DIR", "logs"),

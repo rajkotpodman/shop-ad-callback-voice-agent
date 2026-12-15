@@ -4,10 +4,25 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 from pathlib import Path
 
 from src.models import CallbackLead, Product, ProductFAQ, ShopKnowledgeBase
+
+DEFAULT_PRODUCTS_FILE = "data/sample_products.json"
+
+
+def resolve_products_path(explicit_path: str | Path | None = None) -> Path:
+    """Resolve products JSON path from explicit arg, SHOP_PRODUCTS_FILE, SHOP_PRODUCTS_PATH, or default."""
+    if explicit_path is not None:
+        return Path(explicit_path)
+    env_path = (
+        os.getenv("SHOP_PRODUCTS_FILE")
+        or os.getenv("SHOP_PRODUCTS_PATH")
+        or DEFAULT_PRODUCTS_FILE
+    )
+    return Path(env_path.strip())
 
 _STOP_WORDS = frozenset(
     {
@@ -58,9 +73,9 @@ def tokenize(text: str) -> set[str]:
     return {w for w in words if w not in _STOP_WORDS and len(w) > 1}
 
 
-def load_shop_knowledge(products_path: str | Path) -> ShopKnowledgeBase:
+def load_shop_knowledge(products_path: str | Path | None = None) -> ShopKnowledgeBase:
     """Load and validate shop profile and products from a JSON file."""
-    path = Path(products_path)
+    path = resolve_products_path(products_path)
     if not path.exists():
         raise FileNotFoundError(f"Products knowledge file not found: {path}")
 

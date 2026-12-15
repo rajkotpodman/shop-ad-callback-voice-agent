@@ -9,7 +9,11 @@ from dotenv import load_dotenv
 
 from src.agent_brain import CallbackAgentBrain
 from src.callback_logger import CallbackLogger
-from src.knowledge_loader import KnowledgeRepository, load_shop_knowledge
+from src.knowledge_loader import (
+    KnowledgeRepository,
+    load_shop_knowledge,
+    resolve_products_path,
+)
 from src.llm_provider import LLMProvider
 from src.models import AgentTurnResponse, CallbackLead, QueueLeadStatus
 from src.queue_manager import CallbackQueueManager
@@ -157,7 +161,7 @@ def _run_lead_session(
 def run_cli_simulation() -> None:
     """Run the Phase 2 interactive CLI simulator with queue, LLM fallback, and logging."""
     load_dotenv()
-    products_path = Path(os.getenv("SHOP_PRODUCTS_PATH", "data/sample_products.json"))
+    products_path = resolve_products_path()
     leads_path = Path(os.getenv("SHOP_LEADS_PATH", "data/sample_leads.csv"))
     queue_state_path = Path(os.getenv("QUEUE_STATE_PATH", "logs/queue_state.csv"))
     log_dir = Path(os.getenv("LOG_DIR", "logs"))
